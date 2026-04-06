@@ -1,0 +1,31 @@
+mutation ActualizarDueno(
+    $idDueno: Int!
+    $primerNombre: String
+    $segundoNombre: String
+    $primerApellido: String
+    $segundoApellido: String
+    $apodo: String
+    $contrasena: String
+    $fotoUrl: String
+) {
+    actualizarDueno(
+        idDueno: $idDueno
+        primerNombre: $primerNombre
+        segundoNombre: $segundoNombre
+        primerApellido: $primerApellido
+        segundoApellido: $segundoApellido
+        apodo: $apodo
+        contrasena: $contrasena
+        fotoUrl: $fotoUrl
+    ) {
+        idDueno
+        primerNombre
+        segundoNombre
+        primerApellido
+        segundoApellido
+        apodo
+        correo
+        fotoUrl
+        fechaModificacion
+    }
+}

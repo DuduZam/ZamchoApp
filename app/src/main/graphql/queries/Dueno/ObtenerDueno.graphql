@@ -1,0 +1,15 @@
+query ObtenerDueno($idDueno: Int!) {
+    obtenerDueno(idDueno: $idDueno) {
+        idDueno
+        primerNombre
+        segundoNombre
+        primerApellido
+        segundoApellido
+        apodo
+        correo
+        fotoUrl
+        eliminado
+        fechaCreacion
+        fechaModificacion
+    }
+}

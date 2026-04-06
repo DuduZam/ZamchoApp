@@ -1,0 +1,10 @@
+query ReporteProductosAnio {
+    reporteProductosAnio {
+        nombreProducto
+        cantidadVendida
+        ingresosTotales
+        ticketPromedio
+        porcentajeParticipacion
+        estado
+    }
+}

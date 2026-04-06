@@ -1,0 +1,16 @@
+query ReporteVentasPersonalizable($fechaInicio: Date!, $fechaFin: Date!) {
+    reporteVentasPersonalizable(fechaInicio: $fechaInicio, fechaFin: $fechaFin) {
+        cantidadPedidos
+        cantidadPedidosExitosos
+        cantidadPedidosCancelados
+        totalIngresos
+        pedidosEfectivo
+        ingresosEfectivo
+        pedidosQr
+        ingresosQr
+        horaPico
+        ticketPromedio
+        horaInicioJornada
+        horaFinJornada
+    }
+}

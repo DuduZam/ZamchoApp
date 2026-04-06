@@ -1,0 +1,27 @@
+mutation ActualizarProducto(
+    $idProducto: Int!
+    $idDueno: Int!
+    $nombre: String
+    $precio: Float
+    $fotoUrl: String
+    $idCategoria: Int
+) {
+    actualizarProducto(
+        idProducto: $idProducto
+        idDueno: $idDueno
+        nombre: $nombre
+        precio: $precio
+        fotoUrl: $fotoUrl
+        idCategoria: $idCategoria
+    ) {
+        idProducto
+        nombre
+        precio
+        fotoUrl
+        idCategoria
+        visible
+        eliminado
+        fechaCreacion
+        fechaModificacion
+    }
+}

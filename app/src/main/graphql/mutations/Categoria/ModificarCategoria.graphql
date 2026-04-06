@@ -1,0 +1,13 @@
+mutation ModificarCategoria($nombre: String!, $idCategoria: Int!, $idDueno: Int!) {
+    modificarCategoria(
+        nombre: $nombre
+        idCategoria: $idCategoria
+        idDueno: $idDueno
+    ) {
+        idCategoria
+        nombre
+        eliminado
+        fechaCreacion
+        fechaModificacion
+    }
+}

@@ -1,0 +1,275 @@
+# Tipos de Datos (Modelos)
+
+# =====================================================
+# 🧠 SCHEMA PRINCIPAL PARA ZAMCHO APP
+# Backend: Python + Strawberry GraphQL + SQL Server
+# Descripción: Este esquema define todas las entidades,
+# queries y mutations para la aplicación POS de snack food.
+# =====================================================
+
+# ------------------------------
+# 📦 Tipos de Datos (Modelos)
+# ------------------------------
+type Dueno {
+    idDueno: Int!
+    primerNombre: String!
+    segundoNombre: String
+    primerApellido: String!
+    segundoApellido: String!
+    apodo: String
+    correo: String!
+    fotoUrl: String
+    eliminado: Boolean!
+    fechaCreacion: DateTime!
+    fechaModificacion: DateTime
+}
+
+type Categoria {
+    idCategoria: Int!
+    nombre: String!
+    eliminado: Boolean!
+    fechaCreacion: DateTime!
+    fechaModificacion: DateTime
+}
+
+type Producto {
+    idProducto: Int!
+    nombre: String!
+    precio: Float!
+    fotoUrl: String
+    idCategoria: Int!
+    visible: Boolean!
+    eliminado: Boolean!
+    fechaCreacion: DateTime!
+    fechaModificacion: DateTime
+}
+
+type Jornada {
+    idJornada: Int!
+    fecha: Date!
+    horaInicio: Time
+    horaFin: Time
+    estado: Int!
+    totalVentas: Int!
+    totalIngresos: Float!
+    fechaCreacion: DateTime!
+    fechaModificacion: DateTime
+}
+
+type Venta {
+    idVenta: Int!
+    idDueno: Int!
+    idJornada: Int!
+    fechaVenta: Date!
+    horaVenta: Time!
+    estado: Int!
+    formaPago: Boolean!
+    total: Float!
+    razonCancelado: String
+    fechaCreacion: DateTime!
+    fechaModificacion: DateTime
+}
+
+type DetalleVenta {
+    idDetalle: Int!
+    idVenta: Int!
+    idProducto: Int!
+    cantidad: Int!
+    subtotal: Float!
+    fechaCreacion: DateTime!
+}
+
+type Auditoria {
+    idAuditoria: Int!
+    idUsuario: Int!
+    tablaAfectada: String!
+    accion: String!
+    idRegistro: Int
+    detalle: String
+    fecha: DateTime!
+}
+
+# ------------------------------
+# 📊 Tipos de Reportes
+# ------------------------------
+type ReporteProducto {
+    nombreProducto: String!
+    cantidadVendida: Int!
+    ingresosTotales: Float!
+    ticketPromedio: Float!
+    porcentajeParticipacion: Float!
+    estado: String
+}
+
+type ReporteVentas {
+    cantidadPedidos: Int!
+    cantidadPedidosExitosos: Int!
+    cantidadPedidosCancelados: Int!
+    totalIngresos: Float!
+    pedidosEfectivo: Int!
+    ingresosEfectivo: Float!
+    pedidosQr: Int!
+    ingresosQr: Float!
+    horaPico: String
+    ticketPromedio: Float!
+    horaInicioJornada: String
+    horaFinJornada: String
+}
+
+# ------------------------------
+# 🔐 Tipo de Respuesta de Login
+# ------------------------------
+"""Obtiene los datos del usuario para persistir sesion con Proto DataStore al autenticarse."""
+type DuenoLoginResponse {
+    idDueno: Int!
+    apodo: String
+    correo: String!
+    fotoUrl: String
+}
+
+# ------------------------------
+# 🧩 QUERIES (LECTURAS)
+# ------------------------------
+type Query {
+    """Obtiene un dueño por su ID."""
+    obtenerDueno(idDueno: Int!): Dueno
+
+    """ Lista todas las categorías activas."""
+    listarCategorias: [Categoria!]!
+
+    """ Lista todos los productos no eliminados."""
+    listarProductos: [Producto!]!
+
+    """ Muestra el próximo ID de producto """
+    proximoIdProducto: Int!
+
+    """ Lista las ventas de un día específico."""
+    listarVentasDia(fecha: Date!): [Venta!]!
+
+    """ Devuelve los detalles de una venta específica."""
+    detallesVentaId(idVenta: Int!): [DetalleVenta!]!
+
+    """ Devuelve las acciones registradas por un usuario."""
+    accionesDueno(idDueno: Int!): [Auditoria!]!
+
+    # ------------------------------
+    # 🔸 Reportes de Productos
+    # ------------------------------
+    reporteProductosHoy: [ReporteProducto!]!
+    reporteProductosAyer: [ReporteProducto!]!
+    reporteProductosSemana: [ReporteProducto!]!
+    reporteProductosMes: [ReporteProducto!]!
+    reporteProductosAnio: [ReporteProducto!]!
+    reporteProductosPersonalizable(
+        fechaInicio: Date!
+        fechaFin: Date!
+    ): [ReporteProducto!]!
+
+    # ------------------------------
+    # 🔸 Reportes de Ventas
+    # ------------------------------
+    reporteVentasHoy: ReporteVentas!
+    reporteVentasAyer: ReporteVentas!
+    reporteVentasSemana: ReporteVentas!
+    reporteVentasMes: ReporteVentas!
+    reporteVentasAnio: ReporteVentas!
+    reporteVentasPersonalizable(
+        fechaInicio: Date!
+        fechaFin: Date!
+    ): ReporteVentas!
+}
+
+# ------------------------------
+# ⚙️ MUTATIONS (ESCRITURAS)
+# ------------------------------
+type Mutation {
+
+    # --- Autenticación ---
+    """Verifica credenciales y devuelve datos del dueño."""
+    login(correo: String!, contrasena: String!): DuenoLoginResponse!
+
+    # --- Gestión de Perfil ---
+    """Actualiza los datos del dueño y retorna el objeto modificado."""
+    actualizarDueno(
+        idDueno: Int!
+        primerNombre: String
+        segundoNombre: String
+        primerApellido: String
+        segundoApellido: String
+        apodo: String
+        contrasena: String
+        fotoUrl: String
+    ): Dueno!
+    
+    """Marca como eliminado al dueño y audita la acción."""
+    eliminarDueno(idDueno: Int!): Boolean!
+
+    # --- Gestión de Productos ---
+    crearProducto(
+        nombre: String!
+        precio: Float!
+        idCategoria: Int!
+        idDueno: Int!
+        fotoUrl: String
+    ): Producto!
+
+    actualizarProducto(
+        idProducto: Int!
+        idDueno: Int!
+        nombre: String
+        precio: Float
+        fotoUrl: String
+        idCategoria: Int
+    ): Producto!
+
+    interruptorVisibilidadProducto(
+        idProducto: Int!
+        idDueno: Int!
+    ): Producto!
+
+    eliminarProducto(
+        idProducto: Int!
+        idDueno: Int!
+    ): Boolean!
+
+    # --- Gestión de Categorías ---
+    crearCategoria(nombre: String!, idDueno: Int!): Categoria!
+    modificarCategoria(nombre: String!, idCategoria: Int!, idDueno: Int!): Categoria!
+    eliminarCategoria(idCategoria: Int!, idDueno: Int!): Boolean!
+
+    # --- Gestión de Ventas ---
+    registrarVenta(
+        idDueno: Int!
+        formaPago: Boolean!
+        productos: [DetalleVentaInput!]!
+    ): Venta!
+
+    actualizarEstadoVenta(
+        idVenta: Int!
+        nuevoEstado: Int!
+        idDueno: Int
+        razonCancelado: String
+    ): Venta!
+}
+
+# ------------------------------
+# 🧾 Inputs
+# ------------------------------
+""" Input para registrar productos dentro de una venta."""
+input DetalleVentaInput {
+    idProducto: Int!
+    cantidad: Int!
+}
+
+
+schema {
+    query: Query
+    mutation: Mutation
+}
+
+# ------------------------------
+# 📅 Escalares personalizados
+# ------------------------------
+scalar Date
+scalar Time
+scalar DateTime

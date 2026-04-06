@@ -1,0 +1,16 @@
+query ReporteVentasAnio {
+    reporteVentasAnio {
+        cantidadPedidos
+        cantidadPedidosExitosos
+        cantidadPedidosCancelados
+        totalIngresos
+        pedidosEfectivo
+        ingresosEfectivo
+        pedidosQr
+        ingresosQr
+        horaPico
+        ticketPromedio
+        horaInicioJornada
+        horaFinJornada
+    }
+}

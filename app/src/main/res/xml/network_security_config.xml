@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Configuración de seguridad de red para permitir tráfico HTTP.
+
+    Android 9 (API 28) y superior bloquea el tráfico HTTP por defecto (cleartext).
+    Este archivo configura excepciones para permitir HTTP en desarrollo local.
+
+    IMPORTANTE: Solo usa esta configuración en desarrollo.
+    En producción, SIEMPRE usa HTTPS.
+-->
+<network-security-config>
+    <!--
+        Configuración para el dominio de desarrollo local.
+        Permite tráfico HTTP (cleartext) para tu servidor local.
+    -->
+    <domain-config cleartextTrafficPermitted="true">
+        <!--
+            Agrega aquí tu IP local.
+            Por ejemplo: 192.168.100.65
+
+            También puedes agregar múltiples dominios si tienes varios servidores.
+        -->
+        <!-- Conexion Inalambrica -->
+        <domain includeSubdomains="true">192.168.100.65</domain>
+        <!-- Conexion Ethernet -->
+        <domain includeSubdomains="true">192.168.100.157</domain>
+
+        <!-- Para emulador de Android (localhost de la máquina host) -->
+        <!-- <domain includeSubdomains="true">10.0.2.2</domain> -->
+
+        <!-- Para localhost directo (si usas dispositivo físico en la misma red) -->
+        <!--<domain includeSubdomains="true">localhost</domain> -->
+</domain-config>
+
+<!--
+    OPCIONAL: Si necesitas permitir HTTP para todos los dominios (NO RECOMENDADO).
+    Solo para desarrollo inicial, elimina esto antes de producción.
+-->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

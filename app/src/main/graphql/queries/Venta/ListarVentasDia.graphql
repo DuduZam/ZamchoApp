@@ -1,0 +1,16 @@
+# Query para listar todas las ventas de un día específico
+query ListarVentasDia($fecha: Date!) {
+    listarVentasDia(fecha: $fecha) {
+        idVenta
+        idDueno
+        idJornada
+        fechaVenta
+        horaVenta
+        estado
+        formaPago
+        total
+        razonCancelado
+        fechaCreacion
+        fechaModificacion
+    }
+}

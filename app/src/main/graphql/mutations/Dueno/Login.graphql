@@ -1,0 +1,8 @@
+mutation Login($correo: String!, $contrasena: String!) {
+    login(correo: $correo, contrasena: $contrasena) {
+        idDueno
+        apodo
+        correo
+        fotoUrl
+    }
+}

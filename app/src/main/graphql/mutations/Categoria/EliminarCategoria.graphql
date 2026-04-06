@@ -1,0 +1,3 @@
+mutation EliminarCategoria($idCategoria: Int!, $idDueno: Int!) {
+    eliminarCategoria(idCategoria: $idCategoria, idDueno: $idDueno)
+}

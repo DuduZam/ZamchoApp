@@ -1,0 +1,26 @@
+# Mutation para actualizar el estado de una venta
+mutation ActualizarEstadoVenta(
+    $idVenta: Int!
+    $nuevoEstado: Int!
+    $idDueno: Int
+    $razonCancelado: String
+) {
+    actualizarEstadoVenta(
+        idVenta: $idVenta
+        nuevoEstado: $nuevoEstado
+        idDueno: $idDueno
+        razonCancelado: $razonCancelado
+    ) {
+        idVenta
+        idDueno
+        idJornada
+        fechaVenta
+        horaVenta
+        estado
+        formaPago
+        total
+        razonCancelado
+        fechaCreacion
+        fechaModificacion
+    }
+}

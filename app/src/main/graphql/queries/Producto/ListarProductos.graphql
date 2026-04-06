@@ -1,0 +1,13 @@
+query ListarProductos {
+    listarProductos {
+        idProducto
+        nombre
+        precio
+        fotoUrl
+        idCategoria
+        visible
+        eliminado
+        fechaCreacion
+        fechaModificacion
+    }
+}

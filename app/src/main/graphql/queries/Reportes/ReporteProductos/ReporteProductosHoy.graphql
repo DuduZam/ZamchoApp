@@ -1,0 +1,10 @@
+query ReporteProductosHoy {
+    reporteProductosHoy {
+        nombreProducto
+        cantidadVendida
+        ingresosTotales
+        ticketPromedio
+        porcentajeParticipacion
+        estado
+    }
+}

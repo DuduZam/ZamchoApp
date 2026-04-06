@@ -1,0 +1,9 @@
+query ListarCategorias {
+    listarCategorias {
+        idCategoria
+        nombre
+        eliminado
+        fechaCreacion
+        fechaModificacion
+    }
+}

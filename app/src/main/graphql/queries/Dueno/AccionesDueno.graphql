@@ -1,0 +1,11 @@
+query AccionesDueno($idDueno: Int!) {
+    accionesDueno(idDueno: $idDueno) {
+        idAuditoria
+        idUsuario
+        tablaAfectada
+        accion
+        idRegistro
+        detalle
+        fecha
+    }
+}

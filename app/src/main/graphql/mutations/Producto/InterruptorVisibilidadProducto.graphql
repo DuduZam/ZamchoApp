@@ -1,0 +1,13 @@
+mutation InterruptorVisibilidadProducto($idProducto: Int!, $idDueno: Int!) {
+    interruptorVisibilidadProducto(idProducto: $idProducto, idDueno: $idDueno) {
+        idProducto
+        nombre
+        precio
+        fotoUrl
+        idCategoria
+        visible
+        eliminado
+        fechaCreacion
+        fechaModificacion
+    }
+}

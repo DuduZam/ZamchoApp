@@ -1,0 +1,25 @@
+mutation CrearProducto(
+    $nombre: String!
+    $precio: Float!
+    $idCategoria: Int!
+    $idDueno: Int!
+    $fotoUrl: String
+) {
+    crearProducto(
+        nombre: $nombre
+        precio: $precio
+        idCategoria: $idCategoria
+        idDueno: $idDueno
+        fotoUrl: $fotoUrl
+    ) {
+        idProducto
+        nombre
+        precio
+        fotoUrl
+        idCategoria
+        visible
+        eliminado
+        fechaCreacion
+        fechaModificacion
+    }
+}

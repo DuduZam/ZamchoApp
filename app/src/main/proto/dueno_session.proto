@@ -1,0 +1,42 @@
+// Archivo: app/src/main/proto/dueno_session.proto
+// Define la estructura de datos para la sesión del dueño usando Protocol Buffers
+
+// Especifica la sintaxis de Protocol Buffers versión 3
+syntax = "proto3";
+
+// Define el paquete donde se generarán las clases Kotlin
+// Esto generará: com.dutech.kioskoauthmanager.data.local.proto
+option java_package = "com.dutech.kioskoauthmanager.data.local.proto";
+
+// Habilita la generación de múltiples archivos (una clase por mensaje)
+option java_multiple_files = true;
+
+// Mensaje que representa la sesión del dueño
+// Este mensaje se persistirá en DataStore Proto
+message DuenoSessionProto {
+  // ID único del dueño (campo obligatorio, identificador principal)
+  // El número 1 es el identificador del campo en el formato binario
+  int32 id_dueno = 1;
+
+  // Apodo o nickname del dueño (campo opcional)
+  // El número 2 es el identificador del campo
+  string apodo = 2;
+
+  // Correo electrónico del dueño (campo obligatorio para autenticación)
+  // El número 3 es el identificador del campo
+  string correo = 3;
+
+  // URL de la foto de perfil del dueño (campo opcional)
+  // El número 4 es el identificador del campo
+  string foto_url = 4;
+
+  // Indica si hay una sesión activa (true) o no (false)
+  // El número 5 es el identificador del campo
+  // Por defecto será false si no se especifica
+  bool sesion_activa = 5;
+
+  // Timestamp de cuándo se guardó la sesión (en milisegundos desde epoch)
+  // El número 6 es el identificador del campo
+  // Útil para validar expiración de sesión
+  int64 timestamp_guardado = 6;
+}

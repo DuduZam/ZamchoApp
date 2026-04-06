@@ -1,0 +1,24 @@
+# Mutation para registrar una nueva venta
+mutation RegistrarVenta(
+    $idDueno: Int!
+    $formaPago: Boolean!
+    $productos: [DetalleVentaInput!]!
+) {
+    registrarVenta(
+        idDueno: $idDueno
+        formaPago: $formaPago
+        productos: $productos
+    ) {
+        idVenta
+        idDueno
+        idJornada
+        fechaVenta
+        horaVenta
+        estado
+        formaPago
+        total
+        razonCancelado
+        fechaCreacion
+        fechaModificacion
+    }
+}

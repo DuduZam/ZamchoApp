@@ -1,0 +1,10 @@
+query ReporteProductosSemana {
+    reporteProductosSemana {
+        nombreProducto
+        cantidadVendida
+        ingresosTotales
+        ticketPromedio
+        porcentajeParticipacion
+        estado
+    }
+}

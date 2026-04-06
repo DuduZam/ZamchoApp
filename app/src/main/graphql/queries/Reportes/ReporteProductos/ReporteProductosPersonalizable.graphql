@@ -1,0 +1,10 @@
+query ReporteProductosPersonalizable($fechaInicio: Date!, $fechaFin: Date!) {
+    reporteProductosPersonalizable(fechaInicio: $fechaInicio, fechaFin: $fechaFin) {
+        nombreProducto
+        cantidadVendida
+        ingresosTotales
+        ticketPromedio
+        porcentajeParticipacion
+        estado
+    }
+}

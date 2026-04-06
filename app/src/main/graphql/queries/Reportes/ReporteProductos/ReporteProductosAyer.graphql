@@ -1,0 +1,10 @@
+query ReporteProductosAyer {
+    reporteProductosAyer {
+        nombreProducto
+        cantidadVendida
+        ingresosTotales
+        ticketPromedio
+        porcentajeParticipacion
+        estado
+    }
+}

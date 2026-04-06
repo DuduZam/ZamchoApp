@@ -1,0 +1,11 @@
+# Query para obtener los detalles (productos) de una venta
+query DetallesVentaId($idVenta: Int!) {
+    detallesVentaId(idVenta: $idVenta) {
+        idDetalle
+        idVenta
+        idProducto
+        cantidad
+        subtotal
+        fechaCreacion
+    }
+}

@@ -1,0 +1,9 @@
+mutation CrearCategoria($nombre: String!, $idDueno: Int!) {
+    crearCategoria(nombre: $nombre, idDueno: $idDueno) {
+        idCategoria
+        nombre
+        eliminado
+        fechaCreacion
+        fechaModificacion
+    }
+}
